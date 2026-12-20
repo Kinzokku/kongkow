@@ -1,0 +1,28 @@
+// Warna dan font Kongkow (mengganti variabel bawaan Bootstrap)
+$primary: #0E5A47;   // hijau meja mahjong
+$danger: #C62D2D;
+$body-bg: #F3F6F4;
+$font-family-sans-serif: "Plus Jakarta Sans", sans-serif;
+$headings-font-weight: 700;
+$link-decoration: none;
+
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// Foto venue di kartu
+.venue-thumb {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+// Navbar naik keluar layar (dipakai oleh resources/js/app.js)
+#navbar {
+    transition: transform .3s;
+}
+#navbar.navbar-hidden {
+    transform: translateY(-100%);
+}
