@@ -116,7 +116,7 @@ class VenueController extends Controller
             $ratingCounts[$star] = $venue->reviews()->where('rating', $star)->count();
         }
 
-        return view('venues.show', compact('venue', 'tables', 'date', 'slots', 'bookings', 'reviews', 'ratingCounts', 'avgRating'));
+        return view('venues.show', compact('venue', 'tables', 'date', 'slots', 'reviews', 'ratingCounts', 'avgRating'));
     }
 
     private function cities()

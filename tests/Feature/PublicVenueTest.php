@@ -50,7 +50,8 @@ class PublicVenueTest extends TestCase
 
         $this->get(route('venues.show', [$table->venue, 'date' => $date]))
             ->assertOk()
-            ->assertSee('17:00–19:00')
-            ->assertDontSee('20:00–22:00');
+            ->assertSee('data-slot="'.$table->id.'-17:00" data-state="booked"', false)
+            ->assertSee('data-slot="'.$table->id.'-18:00" data-state="booked"', false)
+            ->assertSee('data-slot="'.$table->id.'-20:00" data-state="free"', false); // yang dibatalkan tidak dihitung
     }
 }

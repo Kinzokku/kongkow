@@ -33,9 +33,7 @@
                     <ul class="dropdown-menu dropdown-menu-end">
                         @foreach (['id' => 'Bahasa Indonesia', 'en' => 'English'] as $code => $label)
                             <li>
-                                <a class="dropdown-item d-flex justify-content-between gap-3 {{ app()->getLocale() === $code ? 'active' : '' }}" href="{{ route('lang.switch', $code) }}">
-                                    {{ $label }} <span class="text-muted small">{{ strtoupper($code) }}</span>
-                                </a>
+                                <a class="dropdown-item {{ app()->getLocale() === $code ? 'active' : '' }}" href="{{ route('lang.switch', $code) }}">{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>

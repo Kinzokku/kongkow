@@ -60,12 +60,7 @@
 @forelse ($tables as $table)
     <div class="card p-3 mb-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-            <div>
-                <strong>{{ $table->name }}</strong>
-                @foreach ($bookings->where('mahjong_table_id', $table->id)->sortBy('start_time') as $b)
-                    <div class="small text-muted">{{ __('Booked') }}: {{ $b->startHour() }}–{{ $b->endHour() }}</div>
-                @endforeach
-            </div>
+            <strong>{{ $table->name }}</strong>
             <span class="fw-semibold text-primary">{{ rupiah($table->price_per_hour) }}<small class="text-muted fw-normal">/{{ __('hour') }}</small></span>
         </div>
         <div class="d-flex flex-wrap gap-2">
